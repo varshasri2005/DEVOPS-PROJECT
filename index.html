@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Result Management System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<div class="bg-overlay"></div>
+<div class="wrapper">
+    <header class="site-header">
+      <div class="header-badge"></div>
+      <h1 class="site-title">Student Result<br/><span>Management System</span></h1>
+      <p class="site-sub">Enter marks · Generate results · View saved records</p>
+    </header>
+    <nav class="tab-nav">
+      <button class="tab-btn active" id="tabEnter" onclick="switchTab('enter')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Enter Marks
+      </button>
+      <button class="tab-btn" id="tabList" onclick="switchTab('list')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        Marks List
+        <span class="tab-count" id="tabCount">0</span>
+      </button>
+    </nav>
+    <div id="pageEnter">
+<section class="card input-card" id="inputSection">
+<div class="card-header">
+          <span class="step-badge">STEP 01</span>
+          <h2>Student Information</h2>
+        </div>
+ <div class="field-row">
+          <div class="field-group">
+            <label for="studentName">Student Name</label>
+            <input type="text" id="studentName" placeholder="e.g. Aravind Kumar" autocomplete="off"/>
+            <span class="error-msg" id="nameErr">Please enter student name</span>
+          </div>
+          <div class="field-group">
+            <label for="regNumber">Register Number</label>
+            <input type="text" id="regNumber" placeholder="e.g. 2024CS001" autocomplete="off"/>
+            <span class="error-msg" id="regErr">Please enter register number</span>
+          </div>
+        </div>
+<div class="card-header mt-24">
+          <span class="step-badge">STEP 02</span>
+          <h2>Subject Marks <span class="hint">(0 – 100)</span></h2>
+        </div>
+<div class="marks-grid">
+          <div class="mark-field">
+            <div class="subject-icon">தமிழ்</div>
+            <label for="tamil">Tamil</label>
+            <input type="number" id="tamil" placeholder="0-100" min="0" max="100"/>
+            <span class="error-msg" id="tamilErr">Valid marks (0–100)</span>
+          </div>
+          <div class="mark-field">
+            <div class="subject-icon">English</div>
+            <label for="english">English</label>
+            <input type="number" id="english" placeholder="0-100" min="0" max="100"/>
+            <span class="error-msg" id="englishErr">Valid marks (0–100)</span>
+          </div>
+          <div class="mark-field">
+            <div class="subject-icon">Math</div>
+            <label for="maths">Maths</label>
+            <input type="number" id="maths" placeholder="0-100" min="0" max="100"/>
+            <span class="error-msg" id="mathsErr">Valid marks (0–100)</span>
+          </div>
+          <div class="mark-field">
+            <div class="subject-icon">Science</div>
+            <label for="science">Science</label>
+            <input type="number" id="science" placeholder="0-100" min="0" max="100"/>
+            <span class="error-msg" id="scienceErr">Valid marks (0–100)</span>
+          </div>
+          <div class="mark-field">
+            <div class="subject-icon">Social</div>
+            <label for="social">Social Science</label>
+            <input type="number" id="social" placeholder="0-100" min="0" max="100"/>
+            <span class="error-msg" id="socialErr">Valid marks (0–100)</span>
+          </div>
+        </div>
+<div class="btn-row">
+          <button class="btn btn-primary" onclick="calculateResult()">
+            <span>Generate &amp; Save Result</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <button class="btn btn-ghost" onclick="resetForm()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Reset</span>
+          </button>
+        </div>
+</section>
+      <section class="card result-card hidden" id="resultSection">
+<div class="topper-banner hidden" id="topperBanner">
+         &nbsp;DISTRICT TOPPER &nbsp;·&nbsp; Outstanding Performance!
+        </div>
+<div class="result-header">
+          <div class="school-info">
+            <div class="school-logo">🎓</div>
+            <div>
+              <p class="school-name">Excellence Academy</p>
+              <p class="school-sub">Official Academic Result · 2024–25</p>
+            </div>
+          </div>
+          <div class="grade-badge-wrap">
+            <div class="grade-badge" id="gradeBadge">–</div>
+            <p class="grade-label">GRADE</p>
+          </div>
+        </div>
+<div class="student-meta">
+          <div class="meta-item">
+            <span class="meta-label">Student Name</span>
+            <span class="meta-value" id="resName">–</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Register No.</span>
+            <span class="meta-value" id="resReg">–</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Exam Date</span>
+            <span class="meta-value" id="resDate">–</span>
+          </div>
+        </div>
+<div class="table-wrap">
+          <table class="marks-table">
+            <thead>
+              <tr><th>#</th><th>Subject</th><th>Max Marks</th><th>Marks Obtained</th><th>Status</th></tr>
+            </thead>
+            <tbody id="marksTableBody"></tbody>
+          </table>
+        </div>
+<div class="summary-grid">
+          <div class="summary-item">
+            <span class="s-label">Total Marks</span>
+            <span class="s-value" id="resTotal">–</span>
+            <span class="s-out">/ 500</span>
+          </div>
+          <div class="summary-item">
+            <span class="s-label">Average</span>
+            <span class="s-value" id="resAvg">–</span>
+          </div>
+          <div class="summary-item">
+            <span class="s-label">Percentage</span>
+            <span class="s-value" id="resPerc">–</span>
+            <span class="s-out">%</span>
+          </div>
+          <div class="summary-item">
+            <span class="s-label">Result</span>
+            <span class="s-value status-value" id="resStatus">–</span>
+          </div>
+        </div>
+<div class="progress-section">
+          <div class="progress-label">
+            <span>Performance Meter</span>
+            <span id="progressPct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+        </div>
+<div class="btn-row">
+          <button class="btn btn-primary" onclick="printResult()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Print Result</span>
+          </button>
+          <button class="btn btn-gold" onclick="switchTab('list')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            <span>View Marks List</span>
+          </button>
+          <button class="btn btn-ghost" onclick="newStudent()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            <span>New Student</span>
+          </button>
+        </div>
+</section>
+</div>
+    <div id="pageList" class="hidden">
+<section class="card list-card">
+<div class="list-header">
+          <div>
+            <h2 class="list-title">Saved Marks List</h2>
+            <p class="list-sub" id="listSub">0 students saved</p>
+          </div>
+          <div class="list-actions">
+            <button class="btn btn-gold btn-sm" onclick="exportCSV()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export CSV
+            </button>
+            <button class="btn btn-danger btn-sm" onclick="confirmClearAll()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+              Clear All
+            </button>
+          </div>
+        </div>
+        <div class="search-bar">
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="searchInput" placeholder="Search by name or register number…" oninput="renderList()"/>
+          </div>
+          <select id="filterStatus" onchange="renderList()">
+            <option value="all">All Results</option>
+            <option value="pass">Pass Only</option>
+            <option value="fail">Fail Only</option>
+          </select>
+          <select id="sortBy" onchange="renderList()">
+            <option value="date-desc">Latest First</option>
+            <option value="date-asc">Oldest First</option>
+            <option value="perc-desc">Highest %</option>
+            <option value="perc-asc">Lowest %</option>
+            <option value="name-asc">Name A–Z</option>
+          </select>
+        </div>
+        <div class="stats-bar" id="statsBar"></div>
+        <div class="table-wrap list-table-wrap" id="listTableWrap">
+          <table class="marks-table list-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Reg. No.</th>
+                <th>Tamil</th>
+                <th>English</th>
+                <th>Maths</th>
+                <th>Science</th>
+                <th>Social</th>
+                <th>Total</th>
+                <th>%</th>
+                <th>Grade</th>
+                <th>Result</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="listTableBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state hidden" id="emptyState">
+          <div class="empty-icon"></div>
+          <p>No records found.</p>
+          <button class="btn btn-primary btn-sm" onclick="switchTab('enter')">Enter First Student</button>
+        </div>
+</section>
+</div>
+    <div class="modal-overlay hidden" id="confirmModal">
+      <div class="modal">
+        <div class="modal-icon"></div>
+        <h3>Clear All Records?</h3>
+        <p>This will permanently delete all saved student records from this browser. This cannot be undone.</p>
+        <div class="modal-btns">
+          <button class="btn btn-danger" onclick="clearAll()">Yes, Delete All</button>
+          <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+<footer class="site-footer">
+      Built with as a College Mini Project &nbsp;·&nbsp; Student Result Management System
+    </footer>
+  </div>
+<script src="script.js"></script>
+</body>
+</html>
